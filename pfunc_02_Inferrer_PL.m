@@ -27,7 +27,7 @@ for t=1:iterationMax
     LdJ = LdJ - diag(diag(LdJ));%eliminate diagonal entities (J_{ii}=0)
     J = J - dt * LdJ;
      
-    if (sqrt(norm(LdJ,'fro')^2 + norm(Ldh)^2)/nodeNumber/(nodeNumber+1) < permissibleErr)
+    if (sqrt((norm(LdJ,'fro')^2 + norm(Ldh)^2)/(nodeNumber*(nodeNumber+1))) < permissibleErr)
         break;
     end
 end

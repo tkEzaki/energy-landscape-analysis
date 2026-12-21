@@ -25,7 +25,7 @@ for t=1:iterationMax
     h = h + dh;
     J = J + dJ;
     
-    if (sqrt(norm(dJ,'fro')^2 + norm(dh)^2)/nodeNumber/(nodeNumber+1) < permissibleErr)
+    if (sqrt((norm(dJ,'fro')^2 + norm(dh)^2)/(nodeNumber*(nodeNumber+1))) < permissibleErr)
         break;
     end
 end
